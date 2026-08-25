@@ -97,6 +97,11 @@ export const MODEL_CAPABILITIES = {
   // GLM vision variant (text GLM has no vision)
   "glm-4.6v":          { vision: true, reasoning: true, thinkingFormat: "zai", contextWindow: 128000 },
 
+  // GLM-5.3: 1M context (2025-08 release). The generic `*glm-5*` pattern caps it
+  // at 200k, which mis-reports every non-codebuddy provider (zhipuai, nvidia, ...).
+  // Source: models.dev (zhipuai / zhipuai-coding-plan) — limit.context 1e6.
+  "glm-5.3":           { reasoning: true, thinkingFormat: "zai", contextWindow: 1000000, maxOutput: 128000 },
+
   // Qwen plain coder/text (no vision) — registry "vision-model" / "coder-model" aliases
   "vision-model":      { vision: true, reasoning: true, thinkingFormat: "qwen", contextWindow: 1000000 },
   "coder-model":       { reasoning: true, thinkingFormat: "qwen", contextWindow: 1000000 },
